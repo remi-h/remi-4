@@ -89,6 +89,8 @@ export const commands = {
   readme: 'cat README.md',
   parent: 'cd ..',
   back: 'cd .. # go back',
+  /** From one project's folder to the next one's, as the end of a project page shows it. */
+  next: (folder: string) => `cd ../${shellQuote(folder)} # next project`,
   toLog: 'cd log',
   toSecret: 'cd .secret',
   toCard: 'cd .secret/card',

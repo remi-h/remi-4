@@ -5,7 +5,14 @@ import { TerminalSession } from '@/components/TerminalSession';
 import { Window } from '@/components/Window';
 import { commands, folderName, schedule } from '@/lib/terminal';
 import { notFound } from 'next/navigation';
-import { fetchProjectBySlug, fetchProjectSlugs, getAssetMap, resolveAssetImage } from '@/lib/contentful';
+import {
+  fetchProjectBySlug,
+  fetchProjects,
+  fetchProjectSlugs,
+  getAssetMap,
+  nextProject,
+  resolveAssetImage,
+} from '@/lib/contentful';
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer';
 import { BLOCKS, Document } from '@contentful/rich-text-types';
 
@@ -42,6 +49,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const assets = getAssetMap(response.assets);
   const cover = resolveAssetImage(assets.get(project.fields.cover?.sys.id ?? ''));
   const folder = folderName({ slug, title: project.fields.title }, 0);
+  const next = nextProject((await fetchProjects()).items, slug);
 
   const description = project.fields.text
     ? documentToReactComponents(project.fields.text as Document, {
@@ -94,10 +102,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           >
             {facts.map(({ key, value }) => (
               <div className="contents" key={key}>
-                <dt className="text-cyan">{key}</dt>
+                <dt className="text-fg">{key}</dt>
                 <dd className="break-all">
                   {key === 'link' ? (
-                    <a className="text-hot" href={value} rel="noopener noreferrer" target="_blank">
+                    <a className="text-cyan" href={value} rel="noopener noreferrer" target="_blank">
                       {value.replace(/^https?:\/\//, '')} ↗
                     </a>
                   ) : (
@@ -142,6 +150,25 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Link>
       </p>
       <TerminalSession className="pt-6 text-[15px] leading-7" steps={steps} />
+      {next ? (
+        <nav aria-label="Next project" className="mt-16 border-t border-line pt-8">
+          <Link className="group block hover:no-underline" href={`/projects/${next.project.fields.slug}`}>
+            <span className="block text-[15px] text-muted">
+              {commands.next(
+                folderName({ slug: next.project.fields.slug, title: next.project.fields.title }, next.index),
+              )}
+            </span>
+            <span className="font-grotesk mt-3 block text-[clamp(28px,4vw,48px)] font-bold leading-tight tracking-tight text-fg transition-colors group-hover:text-cyan">
+              {next.project.fields.title ?? 'Project'} <span aria-hidden="true">→</span>
+            </span>
+            {next.project.fields.summary ? (
+              <span className="font-grotesk mt-2 block text-xl leading-normal text-body">
+                {next.project.fields.summary}
+              </span>
+            ) : null}
+          </Link>
+        </nav>
+      ) : null}
       <p className="mt-16 border-t border-line pt-6 text-[15px]">
         <Link className="text-muted" href="/projects">
           ← {commands.back}

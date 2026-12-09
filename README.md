@@ -96,7 +96,9 @@ that test too.
 
 The working prompt (`lib/shell.ts`) runs over a virtual copy of the site. `lib/shell.test.ts`
 writes that copy to disk and compares every supported command with interactive bash, run as
-an unprivileged user so locked folders really refuse it.
+an unprivileged user so locked folders really refuse it. The reference is GNU coreutils: the unit-test
+CI job runs on `ubuntu-24.04`, because `ubuntu-latest` (26.04) ships the Rust uutils `ls` and `rm`,
+whose messages and column widths differ.
 
 ## CI and deploy
 

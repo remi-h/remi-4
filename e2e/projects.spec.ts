@@ -112,3 +112,26 @@ test.describe('on a laptop', () => {
     expect(new Set(tops).size).toBe(1);
   });
 });
+
+test('a project page ends with the next project, skipping ones without a page and wrapping round', async ({
+  page,
+}) => {
+  await page.goto('/projects/fixture-alpha', { waitUntil: 'domcontentloaded' });
+  const next = page.getByRole('navigation', { name: 'Next project' }).getByRole('link');
+  await expect(next).toContainText('cd ../fixture-beta # next project');
+  await expect(next).toContainText('A project that is not featured.');
+  await next.click();
+  await expect(page).toHaveURL('/projects/fixture-beta');
+  // Gamma is locked with no page, so Beta wraps round to Alpha.
+  await page
+    .getByRole('navigation', { name: 'Next project' })
+    .getByRole('link', { name: /Fixture Alpha/ })
+    .click();
+  await expect(page).toHaveURL('/projects/fixture-alpha');
+});
+
+test('the metadata labels use the plain text colour', async ({ page }) => {
+  await page.goto('/projects/fixture-alpha', { waitUntil: 'domcontentloaded' });
+  const label = page.getByTestId('project-metadata').locator('dt').first();
+  await expect(label).toHaveCSS('color', 'rgb(223, 227, 238)');
+});
