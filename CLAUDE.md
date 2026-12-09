@@ -83,7 +83,7 @@ alone.
 - **Every command on screen is real.** Commands and their outputs live in
   `lib/terminal.ts`; `lib/terminal.test.ts` runs every one in a real shell
   against a mirror of the content (`cat about.txt`, `ls -lt featured`,
-  `ls -lt featured # プロジェクト`, `cd projects`, `ls -lt`, `cd projects/<folder>`, `cat README.md`,
+  `ls -lt featured # プロジェクト`, `cd projects`, `ls -lt`, `cd projects/<folder>`, `cat README.md`, `cd ../<folder> # next project`,
   `cd .. # go back`, `cd log`, and on the 404
   `cd <path>` with interactive bash's `bash: cd: <path>: No such file or directory`, then
   `cd ~`). Never show a command that
@@ -281,9 +281,11 @@ Built on the stacked branches, never merged to `main` until complete.
    is shared with the home page; the listing shows three cards per row from 1024px (`threeUp`).
 5. **Project detail:** ✅ `cd projects/<folder>` then `cat README.md`; the
    output is the title, summary, a `metadata` window (a label, not a file name, so it
-   claims no format; only fields that exist: date, duration, link), the cover, and Contentful rich text styled by
-   `.project-page`, all as wide as the cover. `← cd .. # go back` links back to the list
-   at the top and bottom.
+   claims no format; only fields that exist: date, duration, link; labels in the text colour, the link
+   cyan), the cover, and Contentful rich text styled by `.project-page`. The page is as wide as the rest of the
+   site (`max-w-7xl`). It ends with the next project in the listing (`nextProject` in `lib/contentful.ts`:
+   skips projects without a page, wraps round), introduced by `cd ../<folder> # next project`.
+   `← cd .. # go back` links back to the list at the top and bottom.
 6. **Log:** ✅ laid out exactly like Projects: `cd log` then `ls -r`, the entries are
    the listing, and the working prompt follows them; first `log/` + `# ログ` + the description, then the
    entries (ISO date, organisation, title, ↗ for links) fade in like the cards.

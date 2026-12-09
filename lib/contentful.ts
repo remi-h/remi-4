@@ -182,6 +182,20 @@ export const fetchProjectSlugs = async () => {
   return response?.items?.map((item) => item.fields.slug).filter((slug): slug is string => Boolean(slug)) ?? [];
 };
 
+/**
+ * The project after `slug` in the listing (newest first), wrapping round to the start. Only projects
+ * with a page count; `index` is its place in the listing, which names its folder.
+ */
+export const nextProject = (items: ContentfulProject[], slug: string) => {
+  const current = items.findIndex((item) => item.fields.slug === slug);
+  for (let step = 1; step <= items.length; step += 1) {
+    const index = (current + step + items.length) % items.length;
+    const candidate = items[index].fields.slug;
+    if (candidate && candidate !== slug) return { project: items[index], index };
+  }
+  return null;
+};
+
 export const getAssetMap = (assets?: ContentfulAsset[]) =>
   new Map((assets ?? []).map((asset) => [asset.sys.id, asset]));
 

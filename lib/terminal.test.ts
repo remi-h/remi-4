@@ -92,6 +92,13 @@ describe('the displayed commands are real shell commands', () => {
     }
   });
 
+  it('project detail: cd ../<folder> # next project goes from one project to the next', () => {
+    const [from, to] = projects;
+    expect(sh(`${commands.toProject(from.folder)} && ${commands.next(to.folder)}\npwd`).trim()).toBe(
+      join(root, 'projects', to.folder),
+    );
+  });
+
   it('folder modes match what ls -ld prints for 755 (public) and 750 (locked)', () => {
     for (const [locked, mode] of [
       [false, FOLDER_MODES.public],

@@ -5,6 +5,7 @@ import {
   fetchProjectSlugs,
   fetchProjects,
   getAssetMap,
+  nextProject,
   resolveAssetImage,
   richTextToPlainText,
 } from './contentful';
@@ -112,6 +113,18 @@ describe('helpers', () => {
   it('resolves no image for a missing asset or file', () => {
     expect(resolveAssetImage(undefined)).toBeNull();
     expect(resolveAssetImage({ sys: { id: 'a' }, fields: {} })).toBeNull();
+  });
+
+  it('finds the next project with a page, skipping ones without and wrapping round', () => {
+    const project = (id: string, slug?: string) => ({ sys: { id }, fields: { slug } });
+    const items = [project('a', 'a'), project('b'), project('c', 'c')];
+    expect(nextProject(items, 'a')).toEqual({ project: items[2], index: 2 });
+    expect(nextProject(items, 'c')).toEqual({ project: items[0], index: 0 });
+    // A slug missing from the listing starts from the top.
+    expect(nextProject(items, 'zzz')).toEqual({ project: items[0], index: 0 });
+    // With no other page there is no next project.
+    expect(nextProject([project('a', 'a'), project('b')], 'a')).toBeNull();
+    expect(nextProject([], 'a')).toBeNull();
   });
 
   it('flattens rich text', () => {
