@@ -56,7 +56,9 @@ jobs:
 
   build-and-unit-test:
     name: Build, typecheck & unit tests
-    runs-on: ubuntu-latest
+    # lib/shell.test.ts compares the prompt with GNU ls and rm. ubuntu-latest is 26.04, whose ls and rm
+    # are uutils (Rust) with different messages and column widths, so stay on an image with GNU coreutils.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -210,7 +210,8 @@ redesign is protected by tests.
 - [x] GitHub Actions `.github/workflows/ci.yml`, on `pull_request` and push to
       `main`, `concurrency` cancel-in-progress, Node 22, `npm ci` with cache:
       - `lint` job: `npm run lint`
-      - `build-and-unit-test` job: `typecheck`, `build`, `test -- --ci`
+      - `build-and-unit-test` job: `typecheck`, `build`, `test -- --ci` (on `ubuntu-24.04`: the shell
+        test compares with GNU `ls`/`rm`, and 26.04's are the Rust uutils)
       - `fallow` job: `npm run fallow` to JSON, rendered as diff annotations and the job summary
       - `e2e-test` job: `npx playwright install --with-deps chromium`,
         `npm run test:e2e` with `CI=true`, upload `playwright-report/` on
