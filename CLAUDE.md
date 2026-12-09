@@ -282,8 +282,8 @@ Built on the stacked branches, never merged to `main` until complete.
 5. **Project detail:** ✅ `cd projects/<folder>` then `cat README.md`; the
    output is the title, summary, a `metadata` window (a label, not a file name, so it
    claims no format; only fields that exist: date, duration, link; labels in the text colour, the link
-   cyan), the cover, and Contentful rich text styled by `.project-page`. The page is as wide as the rest of the
-   site (`max-w-7xl`). It ends with the next project in the listing (`nextProject` in `lib/contentful.ts`:
+   cyan), the cover, and Contentful rich text styled by `.project-page`, all as wide as the cover, in a narrower
+   reading column (`max-w-4xl`). It ends with the next project in the listing (`nextProject` in `lib/contentful.ts`:
    skips projects without a page, wraps round), introduced by `cd ../<folder> # next project`.
    `← cd .. # go back` links back to the list at the top and bottom.
 6. **Log:** ✅ laid out exactly like Projects: `cd log` then `ls -r`, the entries are

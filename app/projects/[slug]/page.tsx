@@ -143,7 +143,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   ];
 
   return (
-    <main className="px-4 pb-24 sm:px-8">
+    <main className="mx-auto max-w-4xl px-4 pb-24 sm:px-8">
       <p className="pt-8 text-[15px]">
         <Link className="text-muted" href="/projects">
           ← {commands.back}

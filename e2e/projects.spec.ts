@@ -135,15 +135,3 @@ test('the metadata labels use the plain text colour', async ({ page }) => {
   const label = page.getByTestId('project-metadata').locator('dt').first();
   await expect(label).toHaveCSS('color', 'rgb(223, 227, 238)');
 });
-
-test.describe('on a wide screen', () => {
-  test.use({ viewport: { width: 1600, height: 900 } });
-
-  test('a project page is as wide as the projects listing', async ({ page }) => {
-    const mainWidth = async (path: string) => {
-      await page.goto(path, { waitUntil: 'domcontentloaded' });
-      return (await page.getByRole('main').boundingBox())!.width;
-    };
-    expect(await mainWidth('/projects/fixture-alpha')).toBe(await mainWidth('/projects'));
-  });
-});
